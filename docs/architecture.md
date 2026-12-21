@@ -38,10 +38,11 @@ OctoFit Tracker is a three-tier application for a school fitness program. The st
 
 ## Test plan
 
-- `npm run test:data --prefix octofit-tracker/backend` — currently **fails: 4 failed, 1 passed**. The four failures indicate missing required-field validation in the user, team, activity, and workout models; the seed/idempotency test passes.
-- `npm run test:api --prefix octofit-tracker/backend` — currently **fails: 4 failed**. The failures cover invalid-input responses for activities and teams, leaderboard aggregation/ranking, and matching workout suggestions.
-- `npm test --prefix octofit-tracker/frontend` — currently **fails: 15 failed**. The failures cover API-backed page rendering, the user-specific workout request, and accessible loading, empty, and error states on all four routes.
-- `npm run build --prefix octofit-tracker/backend` — not run yet; use it to check backend TypeScript compilation after implementation.
-- `npm run build --prefix octofit-tracker/frontend` — not run yet; use it to check frontend TypeScript compilation and the Vite production build after implementation.
+- `npm run test:data --prefix octofit-tracker/backend` — **passed: 5 tests**. Covers required model fields/defaults and repeatable seeding that preserves unrelated data.
+- `npm run test:api --prefix octofit-tracker/backend` — **passed: 4 tests**. Covers activity and team validation/CRUD, leaderboard aggregation/ranking, and user-specific workout suggestions.
+- `npm test --prefix octofit-tracker/backend` — **passed: 9 tests across 2 files**.
+- `npm test --prefix octofit-tracker/frontend` — **passed: 15 tests**. Covers API-backed rendering, the user-specific workout request, and accessible loading, empty, and error states on all four routes.
+- `npm run build --prefix octofit-tracker/backend` — **passed**; TypeScript compilation completed without errors.
+- `npm run build --prefix octofit-tracker/frontend` — **passed**; TypeScript compilation and the Vite production build completed.
 
 Run the focused contract tests in data → API → frontend order as each tier is implemented, then run both builds. A failed contract test identifies a behavior or response-shape gap in that tier; a build failure indicates a compile-time or production-bundling issue.
