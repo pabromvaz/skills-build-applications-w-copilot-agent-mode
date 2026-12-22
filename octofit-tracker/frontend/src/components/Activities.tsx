@@ -1,3 +1,4 @@
+import { getJson } from '../api/client.js';
 import { useResource } from '../hooks/useResource.js';
 import { ResourceStatus } from './ResourceStatus.js';
 
@@ -10,8 +11,10 @@ type Activity = {
 
 type ActivityResponse = { activities: Activity[] };
 
+const loadActivities = () => getJson<ActivityResponse>('/api/activities');
+
 export default function Activities() {
-  const state = useResource<ActivityResponse>('/api/activities');
+  const state = useResource(loadActivities);
   const activities = state.status === 'success' ? state.data.activities : [];
 
   return (

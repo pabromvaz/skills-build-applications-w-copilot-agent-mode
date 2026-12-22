@@ -1,3 +1,4 @@
+import { getJson } from '../api/client.js';
 import { useResource } from '../hooks/useResource.js';
 import { ResourceStatus } from './ResourceStatus.js';
 
@@ -10,8 +11,10 @@ type Team = {
 
 type TeamResponse = { teams: Team[] };
 
+const loadTeams = () => getJson<TeamResponse>('/api/teams');
+
 export default function Teams() {
-  const state = useResource<TeamResponse>('/api/teams');
+  const state = useResource(loadTeams);
   const teams = state.status === 'success' ? state.data.teams : [];
 
   return (
