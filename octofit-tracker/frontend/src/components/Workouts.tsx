@@ -1,3 +1,4 @@
+import { getJson } from '../api/client.js';
 import { useResource } from '../hooks/useResource.js';
 import { ResourceStatus } from './ResourceStatus.js';
 
@@ -12,9 +13,11 @@ type WorkoutSuggestion = {
 
 type WorkoutResponse = { suggestions: WorkoutSuggestion[] };
 
+const email = 'mona@example.com';
+const loadSuggestions = () => getJson<WorkoutResponse>(`/api/workouts/suggestions/${encodeURIComponent(email)}`);
+
 export default function Workouts() {
-  const email = 'mona@example.com';
-  const state = useResource<WorkoutResponse>(`/api/workouts/suggestions/${encodeURIComponent(email)}`);
+  const state = useResource(loadSuggestions);
   const suggestions = state.status === 'success' ? state.data.suggestions : [];
 
   return (

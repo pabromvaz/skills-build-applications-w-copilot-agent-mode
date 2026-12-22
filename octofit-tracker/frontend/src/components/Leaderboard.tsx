@@ -1,3 +1,4 @@
+import { getJson } from '../api/client.js';
 import { useResource } from '../hooks/useResource.js';
 import { ResourceStatus } from './ResourceStatus.js';
 
@@ -9,8 +10,10 @@ type LeaderboardEntry = {
 
 type LeaderboardResponse = { leaderboard: LeaderboardEntry[] };
 
+const loadLeaderboard = () => getJson<LeaderboardResponse>('/api/leaderboard');
+
 export default function Leaderboard() {
-  const state = useResource<LeaderboardResponse>('/api/leaderboard');
+  const state = useResource(loadLeaderboard);
   const entries = state.status === 'success' ? state.data.leaderboard : [];
 
   return (
